@@ -1,0 +1,8 @@
+{
+  "gedcomVn": "0.1",
+  "profile": "7.0",
+  "generator": { "name": "gedcom-vn-fixture", "version": "0.1" },
+  "createdAt": "2026-12-03T00:00:00Z",
+  "redactedLiving": false,
+  "files": [{ "path": "tree.ged", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }]
+}

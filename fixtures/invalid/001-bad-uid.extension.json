@@ -1,0 +1,1 @@
+{ "gedcomVn":"0.1", "x-why": "uid không phải UUID", "events": [{ "uid": "abc", "type": "custom", "title": "x" }] }

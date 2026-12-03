@@ -1,0 +1,75 @@
+{
+  "gedcomVn": "0.1",
+  "restingPlaces": [
+    {
+      "uid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4b01",
+      "kind": "columbarium",
+      "name": "Tháp họ (mẫu)",
+      "locationName": "Chùa mẫu",
+      "locationDetail": "Tầng 2, kệ 5",
+      "address": "Địa chỉ mẫu",
+      "latitude": 9.6,
+      "longitude": 105.97,
+      "status": "existing",
+      "builtYear": 1998,
+      "occupants": [
+        { "personUid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a01", "note": "Hũ số 1" },
+        { "personUid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a02", "note": "Hũ số 2" }
+      ],
+      "relocations": [{ "fromLabel": "Mộ đất cũ", "movedOn": "2005-04-10", "note": "Cải táng, hoả táng" }],
+      "photos": [{ "path": "media/5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4c01.jpg", "caption": "Toàn cảnh", "sort": 0 }]
+    },
+    {
+      "uid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4b02",
+      "kind": "grave",
+      "name": "Mộ đôi (mẫu)",
+      "cemetery": { "name": "Nghĩa trang mẫu", "latitude": 10.0, "longitude": 106.0 },
+      "orientation": "Nam",
+      "occupants": [{ "personUid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a03" }, { "personUid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a04" }]
+    }
+  ],
+  "events": [
+    {
+      "uid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4e01",
+      "type": "memorial",
+      "title": "Giỗ cụ Tổ",
+      "lunar": { "month": 1, "day": 2 },
+      "isYearly": true,
+      "relatedPersonUid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a01"
+    },
+    {
+      "uid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4e02",
+      "type": "tomb_visit",
+      "title": "Tảo mộ tháng nhuận",
+      "solarDate": "2020-06-06",
+      "lunar": { "year": 2020, "month": 4, "day": 15, "leap": true },
+      "restingPlaceUid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4b01"
+    },
+    {
+      "uid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4e03",
+      "type": "custom",
+      "title": "Ngày cổ (ví dụ Julian)",
+      "solarDate": "1200-01-18",
+      "calendar": "julian"
+    }
+  ],
+  "heritage": [
+    {
+      "uid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4d01",
+      "category": "artifact",
+      "status": "active",
+      "title": "Chúc thư (mẫu)",
+      "summary": "Tóm tắt.",
+      "sections": [
+        { "heading": "Lời nói đầu", "body": "…" },
+        { "heading": "Chúc thư", "body": "…" }
+      ],
+      "people": [{ "personUid": "5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a01", "roleNote": "Người lập" }],
+      "media": [
+        { "kind": "photo", "path": "media/5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4c02.jpg", "sort": 0 },
+        { "kind": "audio", "externalUrl": "https://example.org/doc.mp3", "durationSec": 120.5 }
+      ]
+    }
+  ],
+  "x-future-key": "khoá lạ phải được bỏ qua"
+}

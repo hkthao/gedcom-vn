@@ -284,7 +284,9 @@ Phần mềm khác thêm tag riêng MUST dùng tiền tố `_` kèm tên không 
 
 ## 14. Lớp 2: gói `.gpvn` và `extension.json`
 
-> Mục này mô tả hình dạng dữ liệu. Bản JSON Schema chính thức sẽ nằm ở `spec/schema/` ở Pha 1.
+> JSON Schema (draft 2020-12) là bản chính thức, nằm ở `spec/schema/extension.schema.json` và
+> `spec/schema/manifest.schema.json`. Bảng dưới là bản đọc cho người; nếu hai bên lệch nhau thì schema thắng.
+> Kiểm tra bằng `tools/check-schema` (chạy với `fixtures/valid` và `fixtures/invalid`).
 
 ### 14.1 Cấu trúc gói
 
@@ -341,8 +343,8 @@ khớp `UID` trong `tree.ged`.
 | `material`, `notes` | string? | |
 | `cemetery` | `{name, address?, latitude?, longitude?, notes?}`? | nghĩa trang dùng chung |
 | `occupants[]` | `{personUid, note?}` | một nơi gắn nhiều người (mộ đôi, tháp họ) |
-| `relocations[]` | `{fromLabel?, movedOn?, note?}` | lịch sử cải táng |
-| `photos[]` | `{path, caption?, sort}` | `path` trong `media/` |
+| `relocations[]` | `{fromLabel?, movedOn?, calendar?, note?}` | lịch sử cải táng; `movedOn` dạng `YYYY-MM-DD` |
+| `photos[]` | `{path, caption?, sort?}` | `path` bắt đầu bằng `media/`, không chứa `..` hay `\` |
 
 **`events[]`** (sự kiện, giỗ, tảo mộ)
 
@@ -352,7 +354,8 @@ khớp `UID` trong `tree.ged`.
 | `type` | `custom` \| `reunion` \| `memorial` \| `tomb_visit` | |
 | `title` | string | |
 | `solarDate` | `YYYY-MM-DD`? | |
-| `lunar` | `{year?, month, day, leap}`? | |
+| `calendar` | `gregorian` \| `julian`? | lịch của `solarDate`; mặc định `gregorian`; ngày trước 15/10/1582 nên là `julian` (§6.4) |
+| `lunar` | `{year?, month?, day?, leap?}`? | `leap` chỉ hợp lệ khi có `month`. Nếu `isYearly` = true thì BẮT BUỘC có `month` và `day` |
 | `isYearly` | bool | lặp hằng năm theo âm lịch |
 | `relatedPersonUid`, `restingPlaceUid` | uuid? | |
 | `notes` | string? | |
@@ -369,7 +372,8 @@ khớp `UID` trong `tree.ged`.
 | `locationName`, `address` | string? | |
 | `latitude`, `longitude` | number? | |
 | `people[]` | `{personUid, roleNote?}` | |
-| `media[]` | `{kind, path?, externalUrl?, caption?, durationSec?, sort}` | `kind` = `photo` \| `audio` \| `video` |
+| `sections[]` | `{heading, body}` | nội dung nhiều đoạn; rỗng thì dùng `body` |
+| `media[]` | `{kind, path?, externalUrl?, caption?, durationSec?, sort?}` | `kind` = `photo` \| `audio` \| `video`; phải có `path` hoặc `externalUrl` (http/https) |
 
 Mã tỉnh/xã KHÔNG nằm trong chuẩn: chỉ ghi tên địa danh dạng chuỗi (§10).
 

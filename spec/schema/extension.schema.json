@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hkthao/gedcom-vn/main/spec/schema/extension.schema.json",
+  "title": "GEDCOM-VN extension.json",
+  "description": "Lớp 2 của GEDCOM-VN: mộ phần & tro cốt, sự kiện & giỗ, di sản & văn hoá. Khoá lạ được phép (Reader MUST bỏ qua).",
+  "type": "object",
+  "required": ["gedcomVn"],
+  "properties": {
+    "gedcomVn": { "$ref": "#/$defs/version" },
+    "restingPlaces": { "type": "array", "items": { "$ref": "#/$defs/restingPlace" }, "default": [] },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" }, "default": [] },
+    "heritage": { "type": "array", "items": { "$ref": "#/$defs/heritageItem" }, "default": [] }
+  },
+  "$defs": {
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "uid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "text": { "type": "string", "maxLength": 100000 },
+    "shortText": { "type": "string", "maxLength": 1000 },
+    "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+    "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+    "year": { "type": "integer", "minimum": -9999, "maximum": 9999 },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "calendar": { "enum": ["gregorian", "julian"], "default": "gregorian" },
+    "mediaPath": {
+      "description": "Đường dẫn tương đối trong gói, dưới media/, không có '..', '\\' hay ký tự điều khiển.",
+      "type": "string",
+      "pattern": "^media/(?!.*\\.\\.)[^\\\\\\u0000-\\u001f]+$",
+      "maxLength": 512
+    },
+    "lunar": {
+      "type": "object",
+      "properties": {
+        "year": { "$ref": "#/$defs/year" },
+        "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "day": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "leap": { "type": "boolean", "default": false }
+      },
+      "dependentRequired": { "leap": ["month"] }
+    },
+    "restingPlace": {
+      "type": "object",
+      "required": ["uid", "kind"],
+      "properties": {
+        "uid": { "$ref": "#/$defs/uid" },
+        "kind": { "enum": ["grave", "ashes_temple", "columbarium", "scattered", "other"] },
+        "name": { "$ref": "#/$defs/shortText" },
+        "locationName": { "$ref": "#/$defs/shortText" },
+        "locationDetail": { "$ref": "#/$defs/shortText" },
+        "address": { "$ref": "#/$defs/shortText" },
+        "latitude": { "$ref": "#/$defs/latitude" },
+        "longitude": { "$ref": "#/$defs/longitude" },
+        "orientation": { "$ref": "#/$defs/shortText" },
+        "status": { "enum": ["existing", "relocated", "lost"], "default": "existing" },
+        "builtYear": { "$ref": "#/$defs/year" },
+        "material": { "$ref": "#/$defs/shortText" },
+        "notes": { "$ref": "#/$defs/text" },
+        "cemetery": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "$ref": "#/$defs/shortText" },
+            "address": { "$ref": "#/$defs/shortText" },
+            "latitude": { "$ref": "#/$defs/latitude" },
+            "longitude": { "$ref": "#/$defs/longitude" },
+            "notes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "occupants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["personUid"],
+            "properties": {
+              "personUid": { "$ref": "#/$defs/uid" },
+              "note": { "$ref": "#/$defs/shortText" }
+            }
+          }
+        },
+        "relocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fromLabel": { "$ref": "#/$defs/shortText" },
+              "movedOn": { "$ref": "#/$defs/isoDate" },
+              "calendar": { "$ref": "#/$defs/calendar" },
+              "note": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path"],
+            "properties": {
+              "path": { "$ref": "#/$defs/mediaPath" },
+              "caption": { "$ref": "#/$defs/shortText" },
+              "sort": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["uid", "type", "title"],
+      "properties": {
+        "uid": { "$ref": "#/$defs/uid" },
+        "type": { "enum": ["custom", "reunion", "memorial", "tomb_visit"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "solarDate": { "$ref": "#/$defs/isoDate" },
+        "calendar": { "$ref": "#/$defs/calendar" },
+        "lunar": { "$ref": "#/$defs/lunar" },
+        "isYearly": { "type": "boolean", "default": false },
+        "relatedPersonUid": { "$ref": "#/$defs/uid" },
+        "restingPlaceUid": { "$ref": "#/$defs/uid" },
+        "notes": { "$ref": "#/$defs/text" }
+      },
+      "allOf": [
+        {
+          "description": "Sự kiện lặp hằng năm phải có tháng và ngày âm lịch.",
+          "if": { "properties": { "isYearly": { "const": true } }, "required": ["isYearly"] },
+          "then": {
+            "required": ["lunar"],
+            "properties": {
+              "lunar": {
+                "type": "object",
+                "required": ["month", "day"],
+                "properties": {
+                  "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+                  "day": { "type": "integer", "minimum": 1, "maximum": 30 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "heritageItem": {
+      "type": "object",
+      "required": ["uid", "category", "title"],
+      "properties": {
+        "uid": { "$ref": "#/$defs/uid" },
+        "category": { "enum": ["place", "custom", "story", "artifact"] },
+        "status": { "enum": ["active", "draft", "archived"], "default": "active" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "summary": { "$ref": "#/$defs/text" },
+        "body": { "$ref": "#/$defs/text" },
+        "sections": {
+          "description": "Nội dung nhiều đoạn có tiêu đề; nếu rỗng thì dùng body.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["heading", "body"],
+            "properties": {
+              "heading": { "$ref": "#/$defs/shortText" },
+              "body": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "builtYear": { "$ref": "#/$defs/year" },
+        "locationName": { "$ref": "#/$defs/shortText" },
+        "address": { "$ref": "#/$defs/shortText" },
+        "latitude": { "$ref": "#/$defs/latitude" },
+        "longitude": { "$ref": "#/$defs/longitude" },
+        "sort": { "type": "integer" },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["personUid"],
+            "properties": {
+              "personUid": { "$ref": "#/$defs/uid" },
+              "roleNote": { "$ref": "#/$defs/shortText" }
+            }
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["photo", "audio", "video"] },
+              "path": { "$ref": "#/$defs/mediaPath" },
+              "externalUrl": { "type": "string", "pattern": "^https?://[^\\s]+$", "maxLength": 2048 },
+              "caption": { "$ref": "#/$defs/shortText" },
+              "durationSec": { "type": "number", "minimum": 0 },
+              "sort": { "type": "integer", "minimum": 0 }
+            },
+            "anyOf": [{ "required": ["path"] }, { "required": ["externalUrl"] }]
+          }
+        }
+      }
+    }
+  }
+}
