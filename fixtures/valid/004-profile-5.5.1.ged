@@ -1,0 +1,46 @@
+0 HEAD
+1 SOUR gedcom-vn-fixture
+2 VERS 0.1
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 _GEDCOMVN 0.1
+0 @I1@ INDI
+1 _UID 6e2a6a1d-8b54-4b66-8c6f-1b2c3d4e5b01
+1 NAME /Lê/ Văn Một
+2 GIVN Văn Một
+2 SURN Lê
+1 SEX M
+1 _ROOT Y
+1 _GEN 1
+1 DEAT
+2 DATE @#DJULIAN@ 18 JAN 1200
+3 NOTE Gia Long năm thứ 3 (ví dụ ghi chú ngày ở hồ sơ 5.5.1)
+2 _LUNAR
+3 YEAR 1200
+3 MONTH 1
+3 DAY 1
+1 FAMS @F1@
+0 @I2@ INDI
+1 _UID 6e2a6a1d-8b54-4b66-8c6f-1b2c3d4e5b02
+1 NAME /Phạm/ Thị Hai
+2 GIVN Thị Hai
+2 SURN Phạm
+1 SEX F
+1 FAMS @F1@
+0 @I3@ INDI
+1 _UID 6e2a6a1d-8b54-4b66-8c6f-1b2c3d4e5b03
+1 NAME /Lê/ Văn Ba
+2 GIVN Văn Ba
+2 SURN Lê
+1 SEX M
+1 FAMC @F1@
+2 PEDI adopted
+0 @F1@ FAM
+1 _UID 6e2a6a1d-8b54-4b66-8c6f-1b2c3d4e5b11
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 _SPOUSE_ORDER 1
+0 TRLR

@@ -1,0 +1,102 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 _GEDCOMVN 0.1
+1 SOUR gedcom-vn-fixture
+2 VERS 0.1
+1 LANG vi
+1 SCHMA
+2 TAG _GEDCOMVN https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#3-hồ-sơ-phiên-bản-gedcom
+2 TAG _COURTESY https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#5-tên
+2 TAG _POSTHUMOUS https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#5-tên
+2 TAG _ROOT https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
+2 TAG _BRANCH https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
+2 TAG _HOUSE https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
+2 TAG _HEAD https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
+2 TAG _BIRTH_ORDER https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#7-gia-đình-và-quan-hệ
+2 TAG _SPOUSE_ORDER https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#7-gia-đình-và-quan-hệ
+2 TAG _UNION https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#7-gia-đình-và-quan-hệ
+2 TAG _LUNAR https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#62-âm-lịch-_lunar
+2 TAG _GIO https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#62-âm-lịch-_lunar
+2 TAG _ERA https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#64-niên-hiệu-và-ngày-trước-1800
+2 TAG _CLAN https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#12-khai-báo-tag-mở-rộng
+1 _CLAN
+2 NAME Họ Nguyễn (dữ liệu mẫu)
+2 NOTE Dữ liệu hư cấu để kiểm thử, không phải gia phả thật.
+0 @B1@ _BRANCH
+1 UID 5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4d01
+1 NAME Chi 1
+1 _HOUSE Nhà thờ họ (mẫu)
+1 _HEAD @I1@
+0 @I1@ INDI
+1 UID 5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a01
+1 NAME /Nguyễn/ Văn Tổ
+2 GIVN Văn Tổ
+2 SURN Nguyễn
+1 SEX M
+1 _COURTESY Hy Văn
+1 _POSTHUMOUS Văn Trinh
+1 _ROOT Y
+1 _GEN 1
+1 _BRANCH @B1@
+1 DEAT
+2 DATE 12 FEB 1804
+3 PHRASE Gia Long năm thứ 3
+2 _ERA
+3 NAME Gia Long
+3 YEAR 3
+2 _LUNAR
+3 YEAR 1804
+3 MONTH 1
+3 DAY 2
+1 _GIO
+2 MONTH 1
+2 DAY 2
+1 FAMS @F1@
+1 FAMS @F2@
+0 @I2@ INDI
+1 UID 5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a02
+1 NAME /Trần/ Thị Cả
+2 GIVN Thị Cả
+2 SURN Trần
+1 SEX F
+1 FAMS @F1@
+0 @I3@ INDI
+1 UID 5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a03
+1 NAME /Lê/ Thị Hai
+2 GIVN Thị Hai
+2 SURN Lê
+1 SEX F
+1 FAMS @F2@
+0 @I4@ INDI
+1 UID 5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4a04
+1 NAME /Nguyễn/ Văn Nhuận
+2 GIVN Văn Nhuận
+2 SURN Nguyễn
+1 SEX M
+1 _GEN 2
+1 _BRANCH @B1@
+1 _BIRTH_ORDER 1
+1 BIRT
+2 DATE 6 JUN 2020
+2 _LUNAR
+3 YEAR 2020
+3 MONTH 4
+3 DAY 15
+3 LEAP Y
+1 FAMC @F1@
+2 PEDI BIRTH
+0 @F1@ FAM
+1 UID 5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4f01
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I4@
+1 _SPOUSE_ORDER 1
+1 _UNION marriage
+0 @F2@ FAM
+1 UID 5d1f5f0c-7a43-4a55-9b5e-0a1d2b3c4f02
+1 HUSB @I1@
+1 WIFE @I3@
+1 _SPOUSE_ORDER 2
+1 _UNION marriage
+0 TRLR
