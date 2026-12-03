@@ -85,7 +85,7 @@ Tag mở rộng (mức 1 dưới `INDI`), tất cả MAY lặp lại khi một n
 | `_NICKNAME` | hiệu / biệt danh / tên thường gọi | `Cả Lộc` |
 | `_POSTHUMOUS` | tên thụy (đặt sau khi mất) | `Văn Trinh` |
 
-> Câu hỏi mở §13-3: có tách "hiệu" khỏi "biệt danh" thành hai tag riêng hay không.
+> Câu hỏi mở §13-4: có tách "hiệu" khỏi "biệt danh" thành hai tag riêng hay không.
 
 ## 6. Ngày tháng
 
@@ -163,8 +163,15 @@ Tài liệu cổ thường chỉ ghi niên hiệu, không có năm dương lịc
 - `_ERA`: `NAME` tên niên hiệu, `YEAR` năm thứ mấy của niên hiệu đó. Không bắt buộc có `DATE`.
 - Khi Writer đã quy đổi niên hiệu ra dương lịch, nên ghi `DATE` kèm `ABT` nếu quy đổi dựa trên suy luận.
 - Hồ sơ 5.5.1 không có `PHRASE`: đặt nguyên văn vào `NOTE` dưới `DATE`.
-- Ngày trước 1582 ghi theo proleptic Gregorian. Ngày sau cải lịch dùng Gregorian thường.
-  *(Xem §13-1: cần xác minh bảng quy đổi trước 1800 dùng lịch nào.)*
+- **Ngày trước 15/10/1582 dùng lịch Julian.** Các bảng quy đổi âm → dương phổ biến (kể cả bảng của Hồ Ngọc Đức)
+  trả về ngày Julian cho giai đoạn này. Writer MUST ghi rõ lịch: hồ sơ 7.0 `DATE JULIAN 18 JAN 1200`,
+  hồ sơ 5.5.1 `DATE @#DJULIAN@ 18 JAN 1200`. Reader lưu vào hệ thống dùng Gregorian thuần (ví dụ cột `date` của
+  PostgreSQL) MUST đổi Julian → Gregorian (chênh 7–9 ngày ở thế kỷ 13–16).
+- **Ngày trước 1800 quy đổi từ âm lịch chỉ là ước chừng.** Kiểm chứng chéo (§13-1) cho thấy khoảng 12% năm
+  có Tết lệch giữa hai nguồn: lệch 1 ngày hoặc lệch cả một tháng (do khác cách đặt tháng nhuận). Vì vậy:
+  - Writer SHOULD coi `_LUNAR` là nguồn gốc và ghi `DATE` dương lịch chỉ ở mức **năm** (hoặc `ABT` kèm ngày)
+    khi ngày dương được suy ra từ âm lịch;
+  - Reader MUST NOT tự đổi `DATE` dương trước 1800 thành ngày âm để hiển thị thay cho `_LUNAR` đã có.
 - Nhà cung cấp dữ liệu lịch sử SHOULD kèm nguồn trích dẫn (§9) cho từng ngày chưa chắc chắn.
 
 ## 7. Gia đình và quan hệ
@@ -259,14 +266,21 @@ Phần mềm khác thêm tag riêng MUST dùng tiền tố `_` kèm tên không 
 
 ## 13. Câu hỏi còn mở (cần xác minh trước khi phát hành 0.2)
 
-1. **Lịch trước 1800.** Bảng quy đổi âm → dương cho giai đoạn cổ dùng lịch nào, Gregorian
-   proleptic hay Julian trước 1582? Cần đối chiếu với một nguồn độc lập (ví dụ bảng của Hồ Ngọc Đức)
-   trên ít nhất 20 ngày mẫu rải từ 1200 đến 1800.
-2. **`LEAP` khi thiếu `MONTH`.** Có hợp lệ ghi `LEAP Y` mà không có `MONTH` hay không (nên cấm).
-3. **Tách hiệu và biệt danh** thành hai tag (§5).
-4. **Thứ tự vợ** khi nhiều gia đình có cùng `_SPOUSE_ORDER` (dữ liệu bẩn): Reader nên làm gì.
-5. **Tên Hán Nôm.** Có cho phép `NAME` thứ hai với `TYPE OTHER` ghi chữ Hán / Nôm hay cần tag riêng (`_HANNOM`).
-6. **Người nhiều họ / con nuôi đổi họ**: ghi thế nào để không mất họ gốc.
+1. **Lịch trước 1800 — đã kiểm chứng một phần (03/12/2026), còn mở.** So bản tính thiên văn độc lập
+   (`tools/calendar-check/`) với bảng của một thư viện phổ biến trên 600 mùng 1 Tết (1200–1799):
+   - 528 năm trùng khớp ngày; 46 năm lệch +1 ngày; 1 năm lệch −1; **25 năm lệch cả tháng** (29–30 ngày,
+     khác chỗ đặt tháng nhuận). Lệch tập trung ở thế kỷ 13 (32/100 năm), sau đó 3–13/100 mỗi thế kỷ.
+   - Ngày dương của thư viện trước 15/10/1582 là **lịch Julian** (đã xác nhận bằng đối chiếu).
+   - Chưa có nguồn thứ ba để biết bên nào đúng. Cần đối chiếu với lịch sử có ghi chép (ví dụ ngày được
+     chép trong sử cũ) trước khi gỡ cảnh báo ở §6.4.
+2. **Múi giờ của lịch.** Lịch Việt thời xưa dựa theo lịch Trung Hoa; quy ước hiện đại GMT+7 (Hà Nội).
+   Trong 600 năm mẫu, GMT+7 và GMT+8 cho Tết khác nhau ở 26 năm. Chuẩn hiện ghi GMT+7 (§6.2); cần nguồn
+   về thời điểm chuyển đổi từng giai đoạn trước khi áp dụng cho ngày thế kỷ 20 trở về trước.
+3. **`LEAP` khi thiếu `MONTH`.** Có hợp lệ ghi `LEAP Y` mà không có `MONTH` hay không (nên cấm).
+4. **Tách hiệu và biệt danh** thành hai tag (§5).
+5. **Thứ tự vợ** khi nhiều gia đình có cùng `_SPOUSE_ORDER` (dữ liệu bẩn): Reader nên làm gì.
+6. **Tên Hán Nôm.** Có cho phép `NAME` thứ hai với `TYPE OTHER` ghi chữ Hán / Nôm hay cần tag riêng (`_HANNOM`).
+7. **Người nhiều họ / con nuôi đổi họ**: ghi thế nào để không mất họ gốc.
 
 ## 14. Lớp 2: gói `.gpvn` và `extension.json`
 
