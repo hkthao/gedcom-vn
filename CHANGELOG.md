@@ -6,3 +6,4 @@
 - Thêm JSON Schema `spec/schema/{extension,manifest}.schema.json`, fixture hợp lệ/không hợp lệ cho lớp 2 và `tools/check-schema`.
 - Sự kiện và cải táng có thêm `calendar` (gregorian/julian); `isYearly` bắt buộc có `lunar.month/day`.
 - SDK TypeScript bản đầu (`sdk/ts`): `parseGedcom`, `validateGedcom`; fixture lớp 1: `003-julian-pre-1582`, `004-profile-5.5.1`, và 9 tệp `invalid/1xx-*.ged` kèm `*.expect.json`.
+- Thêm `fixtures/external/gramps-style-5.5.1.ged` (viết tay, mô phỏng Gramps) và test độ chịu tải của bộ đọc.
