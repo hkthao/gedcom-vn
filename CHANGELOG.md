@@ -9,3 +9,5 @@
 - Thêm `fixtures/external/gramps-style-5.5.1.ged` (viết tay, mô phỏng Gramps) và test độ chịu tải của bộ đọc.
 - SDK: `serializeGedcom` (7.0 và 5.5.1) và `readGedcomVn` (đọc về mô hình, sinh UID khi thiếu, đọc tag cũ); test round-trip.
 - SPEC §18: danh mục tag mở rộng có neo `#_TÊN`; URI trong `SCHMA` trỏ tới neo này.
+- SDK: gói `.gpvn` (`writeGpvn`/`readGpvn`, ZIP tự viết không phụ thuộc), kiểm tham chiếu liên tệp, `redactLiving`/`redactExtension`, `RESN PRIVACY`. 74 test, gồm kiểm thử tấn công ZIP (zip-slip, bom giải nén, CRC, mã hoá, trùng tên).
+- SPEC §14.1: quy tắc an toàn khi đọc gói.

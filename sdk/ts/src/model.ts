@@ -63,6 +63,8 @@ export interface Person {
   /** Ngày giỗ hằng năm (âm lịch, không có năm). */
   anniversary?: Lunar;
   notes?: string;
+  /** RESN PRIVACY: không hiển thị công khai (đặt khi ẩn người còn sống). */
+  restricted?: boolean;
 }
 
 export interface FamilyChild {

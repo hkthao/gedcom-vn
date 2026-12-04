@@ -83,6 +83,7 @@ export function serializeGedcom(tree: GedcomVnTree, opts: SerializeOptions = {})
         n(uidTag, p.uid),
         n("NAME", nameValue, compact([given ? n("GIVN", given) : undefined, surname ? n("SURN", surname) : undefined])),
         p.sex ? n("SEX", p.sex) : undefined,
+        p.restricted ? n("RESN", profile === "7.0" ? "PRIVACY" : "privacy") : undefined,
         p.courtesyName ? n("_COURTESY", p.courtesyName) : undefined,
         p.nickname ? n("_NICKNAME", p.nickname) : undefined,
         p.posthumousName ? n("_POSTHUMOUS", p.posthumousName) : undefined,

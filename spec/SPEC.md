@@ -310,8 +310,18 @@ media/<uid>.<ext>
 }
 ```
 
-Đường dẫn trong gói MUST là tương đối, dùng `/`, và MUST NOT chứa `..` hay bắt đầu bằng `/`
-(Reader MUST từ chối để tránh ghi ra ngoài thư mục đích).
+Đường dẫn trong gói MUST là tương đối, dùng `/`, và MUST NOT chứa `..`, đoạn rỗng hoặc `.`, `\`, `:`,
+ký tự điều khiển, hay bắt đầu bằng `/` (Reader MUST từ chối cả gói để tránh ghi ra ngoài thư mục đích).
+
+Gói là tệp ZIP thường. Khuyến nghị chặt chẽ cho Reader vì gói là dữ liệu từ nguồn không tin cậy:
+- Chỉ cần hỗ trợ phương thức `store` và `deflate`; MUST từ chối mục mã hoá và ZIP64.
+- MUST kiểm CRC-32 từng mục và SHA-256 theo `manifest.files`; lệch checksum là lỗi.
+- MUST ép giới hạn khi **giải nén thực tế**, không chỉ tin kích thước khai báo (chống bom giải nén), và giới hạn
+  số mục, dung lượng từng mục, tổng dung lượng. Giá trị mặc định của SDK: 10 000 mục, 64 MiB/mục, 512 MiB tổng.
+- MUST từ chối tên mục trùng nhau.
+- `tree.ged` và `manifest.json` là bắt buộc; `extension.json` tuỳ chọn.
+- Mọi `personUid` / `restingPlaceUid` trong `extension.json` MUST tồn tại; mọi `path` MUST bắt đầu bằng `media/`
+  và MUST có trong gói. Tệp trong `media/` không được tham chiếu chỉ là cảnh báo.
 
 ### 14.2 `extension.json`
 

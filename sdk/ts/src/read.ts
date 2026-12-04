@@ -40,7 +40,7 @@ export interface ReadResult {
 
 /** Tag cấp INDI mà bộ đọc hiểu hoặc cố ý bỏ qua mà không cần cảnh báo. */
 const INDI_KNOWN = new Set([
-  "UID", "_UID", "NAME", "SEX", "_COURTESY", "_NICKNAME", "_POSTHUMOUS", "_ROOT", "_GEN", "_BRANCH",
+  "UID", "_UID", "NAME", "SEX", "RESN", "_COURTESY", "_NICKNAME", "_POSTHUMOUS", "_ROOT", "_GEN", "_BRANCH",
   "_BIRTH_ORDER", "BIRT", "DEAT", "BURI", "_GIO", "NOTE", "FAMC", "FAMS", "CHAN", "_LUNAR_BIRTH", "_LUNAR_DEATH",
   "_INLAW",
 ]);
@@ -173,6 +173,7 @@ export function readGedcomVn(text: string, opts: ReadOptions = {}): ReadResult {
     const p: Person = { uid: uidOf.get(r.xref!)!, name: parseName(child(r, "NAME")) };
     const sex = child(r, "SEX")?.value.trim().toUpperCase();
     if (sex === "M" || sex === "F" || sex === "U" || sex === "X") p.sex = sex as Sex;
+    if (child(r, "RESN")?.value.trim().toLowerCase() === "privacy") p.restricted = true;
     const cn = child(r, "_COURTESY")?.value;
     if (cn) p.courtesyName = unesc(cn);
     const nn = child(r, "_NICKNAME")?.value;
