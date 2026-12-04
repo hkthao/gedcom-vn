@@ -1,7 +1,7 @@
 {
   "name": "gedcom-vn",
-  "version": "0.1.0",
-  "description": "SDK TypeScript cho GEDCOM-VN: đọc, kiểm tra tệp gia phả Việt Nam (không phụ thuộc thư viện ngoài khi chạy).",
+  "version": "0.1.1",
+  "description": "TypeScript SDK for GEDCOM-VN, an open standard extending GEDCOM for Vietnamese family trees: read, validate and write .ged and .gpvn files. Zero runtime dependencies.",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
@@ -46,5 +46,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

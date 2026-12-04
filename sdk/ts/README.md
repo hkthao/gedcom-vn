@@ -8,7 +8,7 @@ TypeScript SDK for **GEDCOM-VN**, an open standard that extends GEDCOM for Vietn
 
 Read, validate and write family-tree files so data can move between apps without being typed in again.
 
-- **Zero runtime dependencies.** Runs in Node 18+, modern browsers and edge runtimes.
+- **Zero runtime dependencies.** Runs in Node 20+, modern browsers and edge runtimes.
 - **GEDCOM 7.0 and 5.5.1**: read both, write either.
 - **Safe on untrusted input.** The `.gpvn` reader rejects zip-slip paths, duplicate names, encrypted entries and decompression bombs, and verifies CRC-32 and SHA-256.
 - **Deterministic output.** Same input and timestamp give byte-identical files.
