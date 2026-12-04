@@ -254,10 +254,10 @@ Hồ sơ 7.0 MUST khai báo mọi tag `_` dùng trong tệp ở `HEAD.SCHMA`:
 
 ```
 1 SCHMA
-2 TAG _GIO https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#6-ngày-tháng
+2 TAG _GIO https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_GIO
 ```
 
-URI trỏ về tài liệu này. Danh sách đầy đủ tag v0.1: `_GEDCOMVN`, `_COURTESY`, `_NICKNAME`,
+URI trỏ về neo `#_TÊN` của tag trong tài liệu này (§18). Danh sách đầy đủ tag v0.1: `_GEDCOMVN`, `_COURTESY`, `_NICKNAME`,
 `_POSTHUMOUS`, `_GEN`, `_ROOT`, `_BRANCH`, `_HOUSE`, `_HEAD`, `_BIRTH_ORDER`, `_SPOUSE_ORDER`,
 `_UNION`, `_LUNAR`, `_CANCHI`, `_ERA`, `_GIO`, `_CONF`, `_CLAN`.
 Phần mềm khác thêm tag riêng MUST dùng tiền tố `_` kèm tên không trùng danh sách trên.
@@ -402,3 +402,28 @@ Số phiên bản chuẩn dạng `MAJOR.MINOR`:
 - **Reader**: đọc cả hai hồ sơ (§3), chấp nhận tag cũ, bỏ qua tag và khoá lạ, không suy ghi đè
   ngày âm/dương, từ chối đường dẫn nguy hiểm trong gói (§14.1).
 - Bộ tệp mẫu kiểm tra tuân thủ nằm ở `fixtures/`.
+
+## 18. Danh mục tag mở rộng
+
+Mỗi tag có một neo (`#_TÊN`) để dùng làm URI trong `HEAD.SCHMA` (§12).
+
+| Tag | Nằm dưới | Ý nghĩa |
+|---|---|---|
+| <a id="_GEDCOMVN"></a>`_GEDCOMVN` | HEAD | Số phiên bản chuẩn của tệp (§3) |
+| <a id="_CLAN"></a>`_CLAN` | HEAD | Thông tin dòng họ: NAME, NOTE (§12) |
+| <a id="_COURTESY"></a>`_COURTESY` | INDI | Tên tự (§5) |
+| <a id="_NICKNAME"></a>`_NICKNAME` | INDI | Hiệu / biệt danh (§5) |
+| <a id="_POSTHUMOUS"></a>`_POSTHUMOUS` | INDI | Tên thụy (§5) |
+| <a id="_GEN"></a>`_GEN` | INDI | Đời thứ (§8) |
+| <a id="_ROOT"></a>`_ROOT` | INDI | Thuỷ tổ (§8) |
+| <a id="_BRANCH"></a>`_BRANCH` | INDI / bản ghi mức 0 | Chi/phái (§8) |
+| <a id="_HOUSE"></a>`_HOUSE` | _BRANCH | Nhà thờ họ của chi (§8) |
+| <a id="_HEAD"></a>`_HEAD` | _BRANCH | Trưởng chi (§8) |
+| <a id="_BIRTH_ORDER"></a>`_BIRTH_ORDER` | INDI | Thứ tự sinh (§7) |
+| <a id="_SPOUSE_ORDER"></a>`_SPOUSE_ORDER` | FAM | Thứ tự vợ/chồng (§7) |
+| <a id="_UNION"></a>`_UNION` | FAM | Loại quan hệ vợ chồng (§7) |
+| <a id="_LUNAR"></a>`_LUNAR` | BIRT, DEAT, MARR, BURI… | Ngày âm lịch (§6.2) |
+| <a id="_CANCHI"></a>`_CANCHI` | _LUNAR | Can chi nguyên văn (§6.3) |
+| <a id="_ERA"></a>`_ERA` | BIRT, DEAT… | Niên hiệu (§6.4) |
+| <a id="_GIO"></a>`_GIO` | INDI | Ngày giỗ hằng năm (§6.2) |
+| <a id="_CONF"></a>`_CONF` | SOUR citation | Độ tin cậy (§9) |

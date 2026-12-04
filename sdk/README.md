@@ -9,6 +9,9 @@ Không phụ thuộc thư viện ngoài khi chạy (chỉ `typescript`, `vitest`
 | Hàm | Việc |
 |---|---|
 | `parseGedcom(text)` | đọc GEDCOM 5.5.1 / 7.0 thành cây; nối `CONT`/`CONC`, chịu CRLF và BOM, báo dòng sai cú pháp và nhảy mức |
+| `readGedcomVn(text)` | đọc tệp thành mô hình (`GedcomVnTree`); tệp không có UID thì sinh UID mới và báo `uid-generated`; đọc cả tag cũ (`_LUNAR_BIRTH`, `_BRANCH` chuỗi) và bản ghi `NOTE` riêng kiểu Gramps; báo `ignored-tag` cho tag chưa hỗ trợ |
+| `serializeGedcom(tree, { profile })` | ghi mô hình thành `.ged` hồ sơ `"7.0"` (mặc định) hoặc `"5.5.1"`; tự khai báo `SCHMA` cho tag đã dùng; escape `@`, cắt dòng dài bằng `CONC` (5.5.1) |
+| `formatDate` / `parseDate` | ngày GEDCOM ↔ `DateValue` (ngày thiếu thành phần, `ABT/BEF/AFT`, lịch Julian; dạng khác giữ nguyên trong `raw`) |
 | `validateGedcom(text)` | kiểm tra quy tắc **Writer** của SPEC (UID, con trỏ treo, âm lịch, khai báo `SCHMA`, `_GEDCOMVN`, `TRLR`) và trả danh sách lỗi có mã + số dòng |
 
 ```ts
@@ -24,6 +27,12 @@ cd sdk/ts && npm install && npm test
 Bộ test chạy mọi tệp `fixtures/valid/*.ged` (phải không lỗi) và `fixtures/invalid/*.ged`
 (phải bị từ chối đúng mã lỗi ghi trong `*.expect.json`).
 
-### Chưa làm (kế hoạch Pha 1)
-- `serializeGedcom`, nhập/xuất `.gpvn`, kiểm tra liên tệp (`personUid` có trong `tree.ged`, tệp `media/` tồn tại).
-- Quy đổi âm ↔ dương (`lunar`), ẩn người còn sống (`redactLiving`).
+### Bảo đảm
+- `serializeGedcom` → `readGedcomVn` giữ nguyên mô hình ở cả hai hồ sơ (test round-trip), và tệp ghi ra luôn qua `validateGedcom`.
+- Xuất hai lần liên tiếp cho kết quả giống hệt nhau.
+
+### Chưa làm
+- **Chưa mang theo:** nguồn trích dẫn (`SOUR`), ảnh/đa phương tiện (`OBJE`), chức tước (`TITL`), sự kiện khác ngoài sinh/mất/an táng/hôn nhân. Bộ đọc báo `ignored-tag` ở mức người/gia đình nhưng **không báo** khi chúng nằm lồng trong sự kiện.
+- Ngày dạng khoảng (`BET … AND …`, `FROM … TO …`) và lịch khác Gregorian/Julian chỉ được giữ nguyên văn, chưa có cấu trúc.
+- Nhập/xuất gói `.gpvn`, kiểm tra liên tệp (`personUid` có trong `tree.ged`, tệp `media/` tồn tại).
+- Quy đổi âm ↔ dương, ẩn người còn sống (`redactLiving`).

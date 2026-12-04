@@ -7,3 +7,5 @@
 - Sự kiện và cải táng có thêm `calendar` (gregorian/julian); `isYearly` bắt buộc có `lunar.month/day`.
 - SDK TypeScript bản đầu (`sdk/ts`): `parseGedcom`, `validateGedcom`; fixture lớp 1: `003-julian-pre-1582`, `004-profile-5.5.1`, và 9 tệp `invalid/1xx-*.ged` kèm `*.expect.json`.
 - Thêm `fixtures/external/gramps-style-5.5.1.ged` (viết tay, mô phỏng Gramps) và test độ chịu tải của bộ đọc.
+- SDK: `serializeGedcom` (7.0 và 5.5.1) và `readGedcomVn` (đọc về mô hình, sinh UID khi thiếu, đọc tag cũ); test round-trip.
+- SPEC §18: danh mục tag mở rộng có neo `#_TÊN`; URI trong `SCHMA` trỏ tới neo này.

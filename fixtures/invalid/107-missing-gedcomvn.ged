@@ -5,20 +5,20 @@
 2 VERS 0.1
 1 LANG vi
 1 SCHMA
-2 TAG _COURTESY https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#5-tên
-2 TAG _POSTHUMOUS https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#5-tên
-2 TAG _GEN https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
-2 TAG _ROOT https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
-2 TAG _BRANCH https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
-2 TAG _HOUSE https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
-2 TAG _HEAD https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#8-đời-thứ-chibranchphái-thuỷ-tổ
-2 TAG _BIRTH_ORDER https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#7-gia-đình-và-quan-hệ
-2 TAG _SPOUSE_ORDER https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#7-gia-đình-và-quan-hệ
-2 TAG _UNION https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#7-gia-đình-và-quan-hệ
-2 TAG _LUNAR https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#62-âm-lịch-_lunar
-2 TAG _GIO https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#62-âm-lịch-_lunar
-2 TAG _ERA https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#64-niên-hiệu-và-ngày-trước-1800
-2 TAG _CLAN https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#12-khai-báo-tag-mở-rộng
+2 TAG _COURTESY https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_COURTESY
+2 TAG _POSTHUMOUS https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_POSTHUMOUS
+2 TAG _GEN https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_GEN
+2 TAG _ROOT https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_ROOT
+2 TAG _BRANCH https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_BRANCH
+2 TAG _HOUSE https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_HOUSE
+2 TAG _HEAD https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_HEAD
+2 TAG _BIRTH_ORDER https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_BIRTH_ORDER
+2 TAG _SPOUSE_ORDER https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_SPOUSE_ORDER
+2 TAG _UNION https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_UNION
+2 TAG _LUNAR https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_LUNAR
+2 TAG _GIO https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_GIO
+2 TAG _ERA https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_ERA
+2 TAG _CLAN https://github.com/hkthao/gedcom-vn/blob/main/spec/SPEC.md#_CLAN
 1 _CLAN
 2 NAME Họ Nguyễn (dữ liệu mẫu)
 2 NOTE Dữ liệu hư cấu để kiểm thử, không phải gia phả thật.
